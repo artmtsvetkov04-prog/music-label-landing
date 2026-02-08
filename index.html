@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Музыкальный продакшн и лейбл</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <!-- Подключение иконок (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Подключение шрифта Inter (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#" class="logo">
+                <img src="assets/img/logo.svg" alt="Логотип NEXUS" id="logo-image">
+                <span>NEXUS</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#releases">Релизы</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#studio">Студия</a></li>
+                <li><a href="#artists">Артисты</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+            <a href="#booking" class="btn btn-primary">Забронировать сессию</a>
+        </nav>
+    </header>
+
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Где рождается <span class="highlight">звук</span> будущего</h1>
+            <p>Мощный продакшн, продвижение артистов и саунд-дизайн. От идеи до мировых чартов.</p>
+            <div class="hero-buttons">
+                <a href="#releases" class="btn btn-primary">Слушать релизы</a>
+                <a href="#studio" class="btn btn-secondary">Видео тур по студии</a>
+            </div>
+        </div>
+        <div class="hero-audio-player">
+            <!-- Аудиоплеер будет вставлен через JS -->
+            <div class="player-container" id="hero-player">
+                <p class="player-title">Слушайте наш промо-микс:</p>
+                <div class="audio-player">
+                    <button class="play-btn" id="hero-play-btn"><i class="fas fa-play"></i></button>
+                    <div class="track-info">
+                        <span class="track-name" id="hero-track-name">NEXUS - Promo Mix 2024</span>
+                        <input type="range" class="progress-slider" id="hero-progress" value="0" max="100">
+                    </div>
+                    <span class="time" id="hero-current-time">0:00</span>
+                    <audio id="hero-audio" preload="metadata">
+                        <!-- ЗАМЕНИТЕ ЭТОТ ФАЙЛ НА ВАШ ПРОМО-МИКС -->
+                        <source src="assets/audio/promo-mix.mp3" type="audio/mpeg">
+                        Ваш браузер не поддерживает аудио элемент.
+                    </audio>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция с релизами (интерактивная сетка) -->
+    <section class="releases container" id="releases">
+        <h2>Последние <span class="highlight">релизы</span></h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="single">Синглы</button>
+            <button class="filter-btn" data-filter="ep">EP</button>
+            <button class="filter-btn" data-filter="remix">Ремиксы</button>
+        </div>
+        <div class="releases-grid" id="releases-grid">
+            <!-- Карточки релизов будут сгенерированы через JS -->
+        </div>
+    </section>
+
+    <!-- Секция услуг -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Наши <span class="highlight">услуги</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-record-vinyl"></i>
+                    <h3>Музыкальный продакшн</h3>
+                    <p>Полный цикл: аранжировка, запись, сведение, мастеринг.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>Артист-менеджмент</h3>
+                    <p>Продвижение, дистрибуция, контракты, ротации на радио.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-headphones-alt"></i>
+                    <h3>Саунд-дизайн</h3>
+                    <p>Уникальные звуки для рекламы, кино, видео-игр.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-video"></i>
+                    <h3>Видео продакшн</h3>
+                    <p>Клипы, визуализация аудио, рекламные ролики.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция студии с видео -->
+    <section class="studio container" id="studio">
+        <h2>Наша <span class="highlight">студия</span></h2>
+        <p class="section-subtitle">Профессиональное оборудование и атмосфера для творчества.</p>
+        <div class="studio-content">
+            <div class="video-wrapper">
+                <!-- ЗАМЕНИТЕ ВИДЕО НА СВОЁ -->
+                <video id="studio-video" poster="assets/img/studio-photo.jpg" controls>
+                    <source src="assets/video/studio-teaser.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео тег.
+                </video>
+                <div class="video-overlay" id="video-overlay">
+                    <button class="play-video-btn" id="play-video-btn"><i class="fas fa-play"></i></button>
+                </div>
+            </div>
+            <div class="studio-features">
+                <div class="feature">
+                    <h4><i class="fas fa-sliders-h"></i> Аналоговое оборудование</h4>
+                    <p>Современные и винтажные синтезаторы, процессоры эффектов.</p>
+                </div>
+                <div class="feature">
+                    <h4><i class="fas fa-volume-up"></i> Акустика класса А</h4>
+                    <p>Идеально сбалансированное помещение для точного сведения.</p>
+                </div>
+                <div class="feature">
+                    <h4><i class="fas fa-users"></i> Комфорт для артистов</h4>
+                    <p>Зона отдыха, кухня, вдохновляющая атмосфера для долгих сессий.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция артистов -->
+    <section class="artists" id="artists">
+        <div class="container">
+            <h2>Наши <span class="highlight">артисты</span></h2>
+            <div class="artists-slider">
+                <div class="artist-card">
+                    <!-- ЗАМЕНИТЕ ИЗОБРАЖЕНИЕ -->
+                    <img src="assets/img/artist-1.jpg" alt="Фото артиста - Astrid" class="artist-photo">
+                    <h3>Astrid</h3>
+                    <p class="artist-genre">Melodic Techno</p>
+                    <p class="artist-desc">Восходящая звезда мелодик-техно с релизами на Beatport Top 10.</p>
+                    <button class="btn-stream" data-artist="astrid"><i class="fab fa-spotify"></i> Слушать</button>
+                </div>
+                <div class="artist-card">
+                    <!-- ЗАМЕНИТЕ ИЗОБРАЖЕНИЕ -->
+                    <img src="assets/img/artist-2.jpg" alt="Фото артиста - Kairo" class="artist-photo">
+                    <h3>Kairo</h3>
+                    <p class="artist-genre">Deep House</p>
+                    <p class="artist-desc">Мастер атмосферного саунда и гипнотических басс-линий.</p>
+                    <button class="btn-stream" data-artist="kairo"><i class="fab fa-soundcloud"></i> Слушать</button>
+                </div>
+                <div class="artist-card">
+                    <!-- ЗАМЕНИТЕ ИЗОБРАЖЕНИЕ -->
+                    <img src="assets/img/artist-3.jpg" alt="Фото артиста - Lyra" class="artist-photo">
+                    <h3>Lyra</h3>
+                    <p class="artist-genre">Alternative R&B</h3>
+                    <p class="artist-desc">Экспериментальный вокал и смешение жанров.</p>
+                    <button class="btn-stream" data-artist="lyra"><i class="fab fa-apple"></i> Слушать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция бронирования с формой -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2>Забронируйте <span class="highlight">студию</span></h2>
+            <p class="section-subtitle">Выберите дату, тип сессии и расскажите о своем проекте.</p>
+            <form class="booking-form" id="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Ваше имя *</label>
+                        <input type="text" id="name" name="name" required placeholder="Например, Иван">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="example@mail.com">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Желаемая дата *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="session-type">Тип сессии *</label>
+                        <select id="session-type" name="session-type" required>
+                            <option value="" disabled selected>Выберите тип</option>
+                            <option value="recording">Запись</option>
+                            <option value="mixing">Сведение</option>
+                            <option value="mastering">Мастеринг</option>
+                            <option value="full">Полный день (8 ч)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="project-details">Расскажите о проекте</label>
+                    <textarea id="project-details" name="project-details" rows="4" placeholder="Жанр, этап работы, особые пожелания..."></textarea>
+                </div>
+                <div class="form-footer">
+                    <div class="price-estimate">
+                        <p>Примерная стоимость: <span id="price-output">0</span> ₽</p>
+                        <small>Точная сумма будет подтверждена после обсуждения.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <img src="assets/img/logo.svg" alt="Логотип NEXUS">
+                        <span>NEXUS</span>
+                    </a>
+                    <p>Современный музыкальный лейбл и продакшн-студия в самом сердце музыкальной индустрии.</p>
+                </div>
+                <div class="footer-contact">
+                    <h4>Контакты</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Звуковая, 12</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@nexus-label.ru</p>
+                </div>
+                <div class="footer-social">
+                    <h4>Соцсети</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-spotify"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-soundcloud"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 NEXUS Label. Все права защищены.</p>
+                <p>Сайт разработан <a href="https://artmtsvetkov04-prog.github.io/artem-portfolio/" target="_blank">Артёмом Цветковым</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для успешной отправки формы -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <i class="fas fa-check-circle"></i>
+            <h3>Заявка отправлена!</h3>
+            <p>Мы свяжемся с вами в течение 24 часов для подтверждения бронирования и обсуждения деталей.</p>
+            <button class="btn btn-primary" id="modal-ok-btn">Отлично</button>
+        </div>
+    </div>
+
+    <!-- Подключение основного скрипта -->
+    <script src="script.js"></script>
+</body>
+</html>
